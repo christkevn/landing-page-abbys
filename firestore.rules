@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Semua akses lewat Firebase Admin SDK (server). Client SDK ditolak.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

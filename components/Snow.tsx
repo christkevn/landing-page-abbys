@@ -28,7 +28,7 @@ export function Snow() {
 
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255,255,255,.8)";
+      ctx.fillStyle = "rgba(255,255,255,.55)";
       ctx.beginPath();
       for (const p of flakes) {
         p.y += p.s;

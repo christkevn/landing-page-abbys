@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "./icons";
+import { GRAB_URL, SHOPEE_URL } from "@/lib/config";
 
 export function MobileMenu({ links }: { links: ReadonlyArray<readonly [string, string]> }) {
   const [open, setOpen] = useState(false);
@@ -36,6 +37,11 @@ export function MobileMenu({ links }: { links: ReadonlyArray<readonly [string, s
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-cream/70">Pesan lewat aplikasi</p>
+          <div className="mt-2 flex gap-2">
+            <a href={GRAB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#00a74f] text-sm font-semibold text-white">Grab</a>
+            <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#ee4d2d] text-sm font-semibold text-white">ShopeeFood</a>
+          </div>
         </nav>
       )}
     </div>

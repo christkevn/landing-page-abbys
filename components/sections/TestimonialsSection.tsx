@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { TestimonialSpotlight, type Spotlight } from "./TestimonialSpotlight";
 
 const quotes: Array<{ text: string; tag: string; name: string }> = [
   { text: "Enak sih matchanya. Cuma after taste-nya beda dari matcha lain, lebih kerasa. Sulit dijelaskan.", tag: "Matcha", name: "Ketrin" },
@@ -20,7 +21,18 @@ const quotes: Array<{ text: string; tag: string; name: string }> = [
   { text: "Kopinya juga enak kok, masih seleraku.", tag: "Kopi", name: "Pelanggan Abby’s" },
 ];
 
+/** Kutipan pilihan yang berputar di highlight; sisanya tampil di grid. Semua teks dari testimoni asli. */
+const SPOTLIGHT: Spotlight[] = [
+  { text: "Sebagai pecinta matcha garis keras, ini rasanya udah nge-matcha banget. Rasa matchanya dapet banget. Suka banget.", name: "Kezia, pecinta matcha" },
+  { text: "Kopinya pas banget, rasanya juga enak banget. Manis kopinya pas, rasa pahit dari kopinya juga kerasa, jadi cocok di lidahku.", name: "Abigail" },
+  { text: "Aku dasarnya nggak suka kopi, jadi aku suka matchanya. Creamy, enak.", name: "Michi" },
+  { text: "Aku suka banget yang peach tea, beneran kayak yang pernah aku minum di cafe. Paling suka yang peach tea!", name: "Pelanggan Abby’s" },
+  { text: "Botolmu lho apik ko, tebel. Worth it puolll!", name: "Pelanggan Abby’s" },
+];
+const SPOTLIGHT_TEXTS = new Set(SPOTLIGHT.map((q) => q.text));
+
 export function TestimonialsSection() {
+  const rest = quotes.filter((q) => !SPOTLIGHT_TEXTS.has(q.text));
   return (
     <section id="testimoni" className="bg-paper py-20">
       <div className="mx-auto max-w-wrap px-5">
@@ -29,14 +41,9 @@ export function TestimonialsSection() {
           title="Kata mereka yang sudah mencoba"
           lead="Dari teman, keluarga, dan pelanggan pertama kami. Kopi dan matcha Abby’s, apa adanya."
         />
-        <figure className="mb-6 rounded-xl bg-forest p-6 text-cream md:p-8">
-          <blockquote className="font-display text-[clamp(20px,3.2vw,30px)] leading-tight max-w-[36ch] mb-4">
-            “Sebagai pecinta matcha garis keras, ini rasanya udah nge-matcha banget. Rasa matchanya dapet banget. Suka banget.”
-          </blockquote>
-          <figcaption className="text-sm text-leaf">Kezia, pecinta matcha</figcaption>
-        </figure>
+        <TestimonialSpotlight items={SPOTLIGHT} />
         <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
-          {quotes.map((q, i) => (
+          {rest.map((q, i) => (
             <figure key={i} className="mb-4 break-inside-avoid rounded-xl border border-ink/10 bg-white p-5">
               <blockquote className="mb-3 text-[15px] leading-relaxed">“{q.text}”</blockquote>
               <figcaption className="flex flex-wrap items-center gap-2 text-[13px] text-muted">

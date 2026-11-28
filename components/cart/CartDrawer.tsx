@@ -22,6 +22,18 @@ export function CartDrawer() {
     };
   }, [open, setOpen]);
 
+  // Tombol Back Android/browser menutup keranjang, bukan meninggalkan halaman.
+  useEffect(() => {
+    if (!open) return;
+    window.history.pushState({ ...window.history.state, abbeysCart: true }, "");
+    const onPop = () => setOpen(false);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      if (window.history.state?.abbeysCart) window.history.back();
+    };
+  }, [open, setOpen]);
+
   return (
     <div className={cn("fixed inset-0 z-[60]", open ? "visible" : "invisible transition-[visibility] delay-300")} aria-hidden={!open}>
       <div onClick={() => setOpen(false)} className={cn("absolute inset-0 bg-[#0a140e]/55 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} />

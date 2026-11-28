@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/SectionHeading";
 import { PinIcon } from "@/components/icons";
 import { btn } from "@/lib/ui";
+import { GRAB_URL, SHOPEE_URL } from "@/lib/config";
 
 export const ADDRESS_SHORT = "Apartemen Puncak Dharmahusada No. 30-32, Jl. Ir. Soekarno, Surabaya";
 const QUERY = encodeURIComponent("Apartemen Puncak Dharmahusada, Jl. Dr. Ir. H. Soekarno No. 30-32, Mulyorejo, Surabaya");
@@ -20,6 +21,11 @@ export function LocationSection() {
             <div className="flex flex-wrap gap-3">
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${QUERY}`} target="_blank" rel="noopener noreferrer" className={btn.primary}>Petunjuk arah</a>
               <a href={`https://www.google.com/maps/search/?api=1&query=${QUERY}`} target="_blank" rel="noopener noreferrer" className={btn.outlineLight}>Buka di Google Maps</a>
+            </div>
+            <p className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-muted">Atau pesan lewat aplikasi</p>
+            <div className="flex flex-wrap gap-3">
+              <a href={GRAB_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex items-center rounded-full bg-[#00a74f] px-5 font-semibold text-white`}>Grab</a>
+              <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex items-center rounded-full bg-[#ee4d2d] px-5 font-semibold text-white`}>ShopeeFood</a>
             </div>
           </div>
           <div className="min-h-[300px] overflow-hidden rounded-xl border border-ink/10 bg-sand">

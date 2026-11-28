@@ -11,10 +11,10 @@ export function Footer() {
           <p className="mb-2 text-sm">{ADDRESS_SHORT}</p>
           <p className="text-sm">© {new Date().getFullYear()} Abby’s Coffee · Manis secukupnya, bahagia seutuhnya</p>
         </div>
-        <div className="flex flex-col gap-2 text-sm">
+        <div className="flex flex-col text-sm">
           <p className="font-semibold text-cream">Ikuti kami</p>
           {SOCIALS.map((s) => (
-            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cream">{s.name}</a>
+            <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-cream">{s.name}</a>
           ))}
         </div>
       </div>

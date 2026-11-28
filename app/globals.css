@@ -22,7 +22,7 @@
 /* Satu sumber offset anchor: tinggi navbar + chip kategori */
 :root {
   --nav-h: 64px;
-  --catnav-h: 60px;
+  --catnav-h: 70px;
   --anchor-offset: calc(var(--nav-h) + var(--catnav-h) + 8px);
 }
 
@@ -113,6 +113,18 @@ h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lights i::after { animation: none; }
+}
+
+/* Progres highlight testimoni (juga berfungsi sebagai timer) */
+@keyframes spot-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.spot-progress {
+  transform-origin: left;
+  animation-name: spot-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
 /* Lembar Edit naik dari bawah */

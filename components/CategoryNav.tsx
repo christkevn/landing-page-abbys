@@ -31,7 +31,7 @@ export function CategoryNav({ categories }: { categories: CategoryLink[] }) {
             href={`#cat-${c.slug}`}
             aria-current={active === c.slug ? "true" : undefined}
             className={cn(
-              "shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition",
+              "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-semibold transition",
               active === c.slug ? "border-forest bg-forest text-cream" : "border-ink/15 bg-white hover:border-leaf-d",
             )}
           >

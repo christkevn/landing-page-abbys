@@ -1,12 +1,10 @@
 import { GrabIcon, ShopeeIcon } from "./icons";
-
-const GRAB_URL = "https://r.grab.com/o/FUuaAiab";
-const SHOPEE_URL = "https://spf.shopee.co.id/9KjhssC4NN";
+import { GRAB_URL, SHOPEE_URL } from "@/lib/config";
 
 const mini =
-  "grid size-[46px] place-items-center rounded-full border-2 border-white/90 text-white shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition hover:scale-110";
+  "hidden size-[46px] place-items-center md:grid rounded-full border-2 border-white/90 text-white shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition hover:scale-110";
 
-/** Kolom tombol kanan-bawah: Grab, ShopeeFood, lalu tombol keranjang (children). */
+/** Kolom kanan-bawah. Di HP hanya tombol keranjang; Grab/ShopeeFood pindah ke menu & section Lokasi agar tidak menutupi konten. */
 export function FloatingActions({ children }: { children: React.ReactNode }) {
   return (
     <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2.5 pb-[env(safe-area-inset-bottom)]">

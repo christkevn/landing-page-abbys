@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createOrder } from "@/app/actions/create-order";
 import { BagIcon, WaIcon } from "@/components/icons";
-import { cartStore } from "@/lib/cart-store";
+import { cartStore, type EditMode } from "@/lib/cart-store";
 import { MAX_BOTTLES_FOR_COURIER, amountDue, effectiveCourier, needsChatFirst } from "@/lib/pricing";
 import { btn } from "@/lib/ui";
 import { cn, formatRupiah } from "@/lib/utils";
-import type { Courier, CreateOrderResult, PaymentMode } from "@/lib/types";
+import type { CartLine, Courier, CreateOrderResult, LineDraft, PaymentMode } from "@/lib/types";
 import { CartLineItem } from "./CartLineItem";
 import { Chips } from "./Chips";
+import { ItemEditor } from "./ItemEditor";
 import { OrderResult } from "./OrderResult";
 import { usePricedCart } from "./CartProvider";
 
@@ -37,6 +38,30 @@ export function CartPanel({ open }: { open: boolean }) {
   const [pending, startTransition] = useTransition();
   const loadedAt = useRef(0);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [editing, setEditing] = useState<{ id: string; mode: EditMode; focusNote: boolean } | null>(null);
+  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  function showToast(text: string, undo?: () => void) {
+    clearTimeout(toastTimer.current);
+    setToast({ text, undo });
+    toastTimer.current = setTimeout(() => setToast(null), 5000);
+  }
+
+  function handleRemove(id: string) {
+    const name = rows.find((r) => r.line.id === id)?.product.name ?? "Item";
+    const removed = cartStore.remove(id);
+    if (removed) showToast(`${name} dihapus`, () => cartStore.restore(removed.line, removed.index));
+  }
+
+  function handleSave(draft: LineDraft) {
+    if (!editing) return;
+    const merged = cartStore.applyEdit(editing.mode, editing.id, draft);
+    setEditing(null);
+    showToast(merged ? "Digabung dengan baris yang sama" : editing.mode === "edit" ? "Perubahan disimpan" : "Varian ditambahkan");
+  }
 
   // Dasar cek "form terlalu cepat": waktu terakhir drawer dibuka.
   useEffect(() => {
@@ -84,6 +109,7 @@ export function CartPanel({ open }: { open: boolean }) {
           items: rows.map(({ line, priced }) => ({
             productId: line.productId,
             qty: line.qty,
+            note: line.note,
             ...priced.options,
           })),
           customerName: name.trim(),
@@ -108,11 +134,16 @@ export function CartPanel({ open }: { open: boolean }) {
     });
   }
 
+  const editingRow = editing ? rows.find((r) => r.line.id === editing.id) : undefined;
+
   return (
+    <>
     <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
         <ul className="divide-y divide-ink/10">
-          {rows.map((r) => <CartLineItem key={r.line.id} row={r} />)}
+          {rows.map((r) => (
+            <CartLineItem key={r.line.id} row={r} onRemove={handleRemove} onEdit={(id, mode, focusNote = false) => setEditing({ id, mode, focusNote })} />
+          ))}
         </ul>
 
         <div className="mt-2 text-right">
@@ -185,8 +216,8 @@ export function CartPanel({ open }: { open: boolean }) {
               <textarea value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Alamat kirim lengkap *" autoComplete="street-address" rows={2} required minLength={5} maxLength={300} className={field} />
             </label>
             <label className="block">
-              <span className="sr-only">Catatan</span>
-              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Catatan (opsional)" rows={2} maxLength={300} className={field} />
+              <span className="sr-only">Catatan pesanan</span>
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Catatan pesanan (opsional), mis. titip ke satpam" rows={2} maxLength={300} className={field} />
             </label>
           </div>
           {/* Honeypot: disembunyikan lewat posisi, bukan display:none, agar bot mengisinya */}
@@ -211,6 +242,17 @@ export function CartPanel({ open }: { open: boolean }) {
         </Block>
       </div>
 
+      {toast && (
+        <div role="status" className="mx-6 mb-3 flex items-center justify-between gap-3 rounded-xl bg-forest px-4 text-sm text-cream">
+          <span className="py-3">{toast.text}</span>
+          {toast.undo && (
+            <button type="button" onClick={() => { toast.undo?.(); setToast(null); }} className="min-h-11 cursor-pointer font-semibold text-leaf underline underline-offset-4">
+              Urungkan
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="border-t border-ink/10 bg-white px-6 py-4">
         {error && <p role="alert" className="mb-3 rounded-xl border border-[#f0cf86] bg-[#fff5dc] px-3 py-2 text-sm">{error}</p>}
         <button type="submit" disabled={pending} className={cn(btn.wa, "w-full")}>
@@ -219,5 +261,17 @@ export function CartPanel({ open }: { open: boolean }) {
         </button>
       </div>
     </form>
+    {editing && editingRow && (
+      <ItemEditor
+        key={`${editing.id}:${editing.mode}`}
+        product={editingRow.product}
+        line={editingRow.line as CartLine}
+        mode={editing.mode}
+        focusNote={editing.focusNote}
+        onClose={() => setEditing(null)}
+        onSave={handleSave}
+      />
+    )}
+    </>
   );
 }

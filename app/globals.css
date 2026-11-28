@@ -114,3 +114,13 @@ h4 {
   html { scroll-behavior: auto; }
   .lights i::after { animation: none; }
 }
+
+/* Lembar Edit naik dari bawah */
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.sheet-in { animation: sheet-in 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in { animation: none; }
+}

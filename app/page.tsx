@@ -19,28 +19,28 @@ import { NoScriptNotice } from "@/components/NoScriptNotice";
 export const revalidate = 60;
 
 export default async function Page() {
-  const products = await getProducts();
+	const products = await getProducts();
 
-  return (
-    <CartProvider products={products}>
-      <NoScriptNotice />
-      <Snow />
-      <Navbar />
-      <main id="top">
-        <Hero />
-        <MenuSection products={products} />
-        <BulkSection />
-        <TestimonialsSection />
-        <GallerySection />
-        <EventSection />
-        <SocialSection />
-        <LocationSection />
-      </main>
-      <Footer />
-      <WAFloatingButton />
-      <FloatingActions>
-        <CartButton />
-      </FloatingActions>
-    </CartProvider>
-  );
+	return (
+		<CartProvider products={products}>
+			<NoScriptNotice />
+			<Snow />
+			<Navbar />
+			<main id="top">
+				<Hero />
+				<MenuSection products={products} />
+				<BulkSection />
+				<TestimonialsSection />
+				<GallerySection />
+				<EventSection />
+				<SocialSection />
+				<LocationSection />
+			</main>
+			<Footer />
+			<WAFloatingButton />
+			<FloatingActions>
+				<CartButton />
+			</FloatingActions>
+		</CartProvider>
+	);
 }

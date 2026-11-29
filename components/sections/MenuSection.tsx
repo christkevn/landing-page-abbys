@@ -31,7 +31,13 @@ export function MenuSection({ products }: { products: Product[] }) {
             </>
           }
         />
-        <CategoryNav categories={groups.map(({ slug, label }) => ({ slug, label }))} />
+        {groups.length > 0 && <CategoryNav categories={groups.map(({ slug, label }) => ({ slug, label }))} />}
+
+        {products.length === 0 && (
+          <p className="rounded-xl border border-ink/10 bg-white p-6 text-center text-muted">
+            Menu sedang disiapkan. Silakan hubungi kami lewat WhatsApp untuk melihat menu terbaru.
+          </p>
+        )}
 
         <div className="space-y-14">
           {groups.map((g) => (

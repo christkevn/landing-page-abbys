@@ -1,4 +1,5 @@
 import { getProducts } from "@/lib/products";
+import type { Product } from "@/lib/types";
 import { Navbar } from "@/components/Navbar";
 import { Snow } from "@/components/Snow";
 import { Hero } from "@/components/sections/Hero";
@@ -16,31 +17,37 @@ import { CartButton } from "@/components/cart/CartButton";
 import { FloatingActions } from "@/components/FloatingActions";
 import { NoScriptNotice } from "@/components/NoScriptNotice";
 
-export const revalidate = 60;
+/** Perubahan dari /admin memicu revalidatePath, jadi interval ini hanya jaring pengaman (hemat baca Firestore). */
+export const revalidate = 300;
 
 export default async function Page() {
-	const products = await getProducts();
+  let products: Product[] = [];
+  try {
+    products = await getProducts();
+  } catch (err) {
+    console.error("[page] menu gagal dimuat dari Firestore:", err);
+  }
 
-	return (
-		<CartProvider products={products}>
-			<NoScriptNotice />
-			<Snow />
-			<Navbar />
-			<main id="top">
-				<Hero />
-				<MenuSection products={products} />
-				<BulkSection />
-				<TestimonialsSection />
-				<GallerySection />
-				<EventSection />
-				<SocialSection />
-				<LocationSection />
-			</main>
-			<Footer />
-			<WAFloatingButton />
-			<FloatingActions>
-				<CartButton />
-			</FloatingActions>
-		</CartProvider>
-	);
+  return (
+    <CartProvider products={products}>
+      <NoScriptNotice />
+      <Snow />
+      <Navbar />
+      <main id="top">
+        <Hero />
+        <MenuSection products={products} />
+        <BulkSection />
+        <TestimonialsSection />
+        <GallerySection />
+        <EventSection />
+        <SocialSection />
+        <LocationSection />
+      </main>
+      <Footer />
+      <WAFloatingButton />
+      <FloatingActions>
+        <CartButton />
+      </FloatingActions>
+    </CartProvider>
+  );
 }

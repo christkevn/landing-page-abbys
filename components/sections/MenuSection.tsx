@@ -39,16 +39,20 @@ export function MenuSection({ products }: { products: Product[] }) {
               <h3 className="font-display text-2xl mb-4">{g.label}</h3>
               <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((p) => (
-                  <article key={p.id} className="flex flex-col justify-between gap-4 rounded-xl border border-ink/10 bg-white p-4">
-                    <div className="flex items-start gap-4">
+                  <article key={p.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-xl border border-ink/10 bg-white p-3 md:flex md:flex-col md:items-stretch md:justify-between md:gap-4 md:p-4">
+                    <div className="contents md:flex md:items-start md:gap-4">
                       <GlassIcon id={p.id} recipe={p.glass} />
                       <div className="min-w-0">
                         <h4 className="font-display text-lg">{p.name}</h4>
                         {p.description && <p className="text-[13px] leading-snug text-muted">{p.description}</p>}
+                        <p className="mt-1 flex flex-wrap items-baseline gap-x-2 md:hidden">
+                          <b className="text-base font-bold">{formatK(p.cupPrice)}</b>
+                          {p.cupPrice !== p.bottlePrice && <span className="text-xs font-semibold text-leaf-d">Botol {formatK(p.bottlePrice)}</span>}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between border-t border-dashed border-ink/15 pt-4">
-                      <div>
+                    <div className="contents md:flex md:items-center md:justify-between md:border-t md:border-dashed md:border-ink/15 md:pt-4">
+                      <div className="hidden md:block">
                         <b className="text-xl font-bold">{formatK(p.cupPrice)}</b>
                         {p.cupPrice !== p.bottlePrice && (
                           <small className="block text-xs font-semibold text-leaf-d">Botol {formatK(p.bottlePrice)}</small>

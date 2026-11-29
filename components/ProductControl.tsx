@@ -15,8 +15,9 @@ export function ProductControl({ product }: { product: Product }) {
 
   if (qty === 0) {
     return (
-      <button type="button" onClick={() => cartStore.add(product)} className={cn(btn.primary, btn.sm)}>
-        + Tambah
+      <button type="button" onClick={() => cartStore.add(product)} aria-label={`Tambah ${product.name}`} className={cn(btn.primary, btn.sm, "max-md:size-11 max-md:px-0")}>
+        <span aria-hidden="true" className="text-2xl leading-none md:hidden">+</span>
+        <span aria-hidden="true" className="max-md:hidden">+ Tambah</span>
       </button>
     );
   }
@@ -25,8 +26,9 @@ export function ProductControl({ product }: { product: Product }) {
   if (mine.length > 1) {
     return (
       <div className="inline-flex items-center gap-2">
-        <button type="button" onClick={() => setOpen(true)} className={cn(btn.outlineLight, btn.sm, "!border-leaf-d !text-leaf-d")}>
-          {qty} di keranjang · {mine.length} varian
+        <button type="button" onClick={() => setOpen(true)} aria-label={`${qty} ${product.name} di keranjang, ${mine.length} varian. Buka keranjang`} className={cn(btn.outlineLight, btn.sm, "!border-leaf-d !text-leaf-d max-md:px-3")}>
+          <span aria-hidden="true" className="md:hidden">{qty}×</span>
+          <span aria-hidden="true" className="max-md:hidden">{qty} di keranjang · {mine.length} varian</span>
         </button>
         <button type="button" aria-label={`Tambah ${product.name}`} onClick={() => cartStore.add(product)} className="grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-leaf-d bg-white text-xl text-leaf-d">
           +

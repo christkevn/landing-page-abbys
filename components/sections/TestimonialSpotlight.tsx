@@ -132,10 +132,10 @@ export function TestimonialSpotlight({ items }: { items: Spotlight[] }) {
               </svg>
             </button>
           )}
-          <button type="button" onClick={() => go(i - 1)} aria-label="Testimoni sebelumnya" className={btn}>
+          <button type="button" onClick={() => go(i - 1)} aria-label="Testimoni sebelumnya" className={`${btn} max-sm:hidden`}>
             <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true"><path d="M15.4 6 14 4.6 6.6 12 14 19.4 15.4 18 9.4 12z" /></svg>
           </button>
-          <button type="button" onClick={() => go(i + 1)} aria-label="Testimoni berikutnya" className={btn}>
+          <button type="button" onClick={() => go(i + 1)} aria-label="Testimoni berikutnya" className={`${btn} max-sm:hidden`}>
             <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true"><path d="M8.6 6 10 4.6 17.4 12 10 19.4 8.6 18l6-6z" /></svg>
           </button>
         </div>

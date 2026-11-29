@@ -1,7 +1,8 @@
 import { SectionHeading } from "@/components/SectionHeading";
 import { TestimonialSpotlight, type Spotlight } from "./TestimonialSpotlight";
+import { TestimonialGrid, type Quote } from "./TestimonialGrid";
 
-const quotes: Array<{ text: string; tag: string; name: string }> = [
+const quotes: Quote[] = [
   { text: "Enak sih matchanya. Cuma after taste-nya beda dari matcha lain, lebih kerasa. Sulit dijelaskan.", tag: "Matcha", name: "Ketrin" },
   { text: "Kopinya pas banget, rasanya juga enak banget. Manis kopinya pas, rasa pahit dari kopinya juga kerasa, jadi cocok di lidahku.", tag: "Kopi", name: "Abigail" },
   { text: "Enak matchanya, nggak pahit, manisnya pas. Susunya creamy.", tag: "Matcha", name: "Yohanes" },
@@ -42,17 +43,7 @@ export function TestimonialsSection() {
           lead="Dari teman, keluarga, dan pelanggan pertama kami. Kopi dan matcha Abby’s, apa adanya."
         />
         <TestimonialSpotlight items={SPOTLIGHT} />
-        <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
-          {rest.map((q, i) => (
-            <figure key={i} className="mb-4 break-inside-avoid rounded-xl border border-ink/10 bg-white p-5">
-              <blockquote className="mb-3 text-[15px] leading-relaxed">“{q.text}”</blockquote>
-              <figcaption className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
-                <span className="rounded-full border border-ink/10 bg-paper px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">{q.tag}</span>
-                {q.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <TestimonialGrid quotes={rest} />
         <p className="mt-6 rounded-xl border border-copper/30 bg-copper/10 px-5 py-4 text-sm">
           <b>Mau yang tidak terlalu manis? </b>Bisa. Pilih Less sugar atau Less sweet di keranjang saat memesan.
         </p>

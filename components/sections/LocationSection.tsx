@@ -18,14 +18,14 @@ export function LocationSection() {
               <PinIcon className="mt-1 size-5 text-leaf-d" />
               <span>{ADDRESS_SHORT}</span>
             </p>
-            <div className="flex flex-wrap gap-3">
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${QUERY}`} target="_blank" rel="noopener noreferrer" className={btn.primary}>Petunjuk arah</a>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${QUERY}`} target="_blank" rel="noopener noreferrer" className={btn.outlineLight}>Buka di Google Maps</a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${QUERY}`} target="_blank" rel="noopener noreferrer" className={`${btn.primary} w-full sm:w-auto`}>Petunjuk arah</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${QUERY}`} target="_blank" rel="noopener noreferrer" className={`${btn.outlineLight} w-full sm:w-auto`}>Buka di Google Maps</a>
             </div>
             <p className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-muted">Atau pesan lewat aplikasi</p>
-            <div className="flex flex-wrap gap-3">
-              <a href={GRAB_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex items-center rounded-full bg-[#00a74f] px-5 font-semibold text-white`}>Grab</a>
-              <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex items-center rounded-full bg-[#ee4d2d] px-5 font-semibold text-white`}>ShopeeFood</a>
+            <div className="flex gap-3">
+              <a href={GRAB_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex flex-1 items-center justify-center rounded-full bg-[#00a74f] px-5 sm:flex-none font-semibold text-white`}>Grab</a>
+              <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className={`${btn.sm} inline-flex flex-1 items-center justify-center rounded-full bg-[#ee4d2d] px-5 sm:flex-none font-semibold text-white`}>ShopeeFood</a>
             </div>
           </div>
           <div className="min-h-[300px] overflow-hidden rounded-xl border border-ink/10 bg-sand">
